@@ -13,3 +13,5 @@ videos/
 node_modules/
 .DS_Store
 playwright-report/
+auth.json
+playwright/.auth/

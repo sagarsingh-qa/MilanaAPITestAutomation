@@ -1,12 +1,12 @@
 {
-  "attySysId": 81605,
-  "attorneyId": "104",
-  "searchTerm": "Attorney1",
-  "totalReturned": 6,
+  "attySysId": 78940,
+  "attorneyId": "6677431",
+  "searchTerm": "autoattorney",
+  "totalReturned": 1,
   "selectionCriteria": {
     "preferActive": true,
     "requireName": true,
     "preferDoNotEmailFalse": true
   },
-  "topScore": 6.5
+  "topScore": 3.5
 }

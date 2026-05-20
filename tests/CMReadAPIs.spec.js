@@ -28,10 +28,13 @@ test('Search Case Attorney', async ({}, testInfo) => {
   let responseBody = null;
   let usedSearchTerm = null;
 
+  //---- Smart search term selection logic ----
   for (const term of candidateSearchTerms) {
     const payload = buildAttorneySearchPayload(term);
     logger.info(`Attempting attorney search with term: ${term}`);
+    // Send POST request using reusable API client
     const { status, body } = await sendRequest(readApiURL, endpoint, payload, { 'Content-Type': 'application/json' });
+    // Assert status code and validate response
     expect(status, `HTTP status should be 200 for search term '${term}'`).toBe(200);
     validateSuccessResponse(body);
 

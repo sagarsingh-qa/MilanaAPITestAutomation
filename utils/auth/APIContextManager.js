@@ -9,11 +9,18 @@ const { request } = require('@playwright/test');
 async function createAPIContext(apiURL) {
   try {
     const tokens = JSON.parse(fs.readFileSync('auth.json', 'utf8'));
+    const token = tokens.token || tokens.authorization;
+    const authToken = tokens.authToken || tokens['x-auth'];
+
+    if (!token || !authToken) {
+      throw new Error('Missing token/authToken in auth.json');
+    }
+
     return await request.newContext({
       baseURL: apiURL,
       extraHTTPHeaders: {
-        Authorization: `Bearer ${tokens.token}`,
-        'x-auth': `Bearer ${tokens.authToken}`,
+        Authorization: `Bearer ${token}`,
+        'x-auth': `Bearer ${authToken}`,
       },
     });
   } catch (err) {

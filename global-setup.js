@@ -87,16 +87,23 @@ async function runGlobalSetup(config) {
 
     console.log('Getting authentication tokens...');
     const tokens = await page.evaluate(() => ({
-      // Save with desired keys in auth.json
-      'x-auth': sessionStorage.getItem('authToken'),
-      authorization: sessionStorage.getItem('token'),
+      authToken: sessionStorage.getItem('authToken'),
+      token: sessionStorage.getItem('token'),
     }));
 
-    if (!tokens.authorization || !tokens['x-auth']) {
+    if (!tokens.token || !tokens.authToken) {
       throw new Error('❌ Failed to retrieve auth tokens');
     }
 
-    fs.writeFileSync('auth.json', JSON.stringify(tokens, null, 2));
+    // Keep compatibility keys for any legacy consumers.
+    const persistedTokens = {
+      authToken: tokens.authToken,
+      token: tokens.token,
+      'x-auth': tokens.authToken,
+      authorization: tokens.token,
+    };
+
+    fs.writeFileSync('auth.json', JSON.stringify(persistedTokens, null, 2));
     console.log('✅ Tokens saved to auth.json');
   } catch (error) {
     console.error('Navigation or login error:', error.message);
