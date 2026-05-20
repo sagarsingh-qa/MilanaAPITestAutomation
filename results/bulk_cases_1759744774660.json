@@ -1,0 +1,41 @@
+{
+  "timestamp": "2025-10-06T09:59:39.840Z",
+  "totalCases": 5,
+  "cases": [
+    {
+      "index": 1,
+      "caseExtension": 900,
+      "caseSysId": 0,
+      "caseId": "6102025.1",
+      "caseTitle": "API Bulk Test Case 1 - 6102025"
+    },
+    {
+      "index": 2,
+      "caseExtension": 901,
+      "caseSysId": 23711197,
+      "caseId": "6102025.1",
+      "caseTitle": "API Bulk Test Case 2 - 6102025"
+    },
+    {
+      "index": 3,
+      "caseExtension": 902,
+      "caseSysId": 23711198,
+      "caseId": "6102025.1",
+      "caseTitle": "API Bulk Test Case 3 - 6102025"
+    },
+    {
+      "index": 4,
+      "caseExtension": 903,
+      "caseSysId": 23711199,
+      "caseId": "6102025.1",
+      "caseTitle": "API Bulk Test Case 4 - 6102025"
+    },
+    {
+      "index": 5,
+      "caseExtension": 904,
+      "caseSysId": 23711200,
+      "caseId": "6102025.1",
+      "caseTitle": "API Bulk Test Case 5 - 6102025"
+    }
+  ]
+}

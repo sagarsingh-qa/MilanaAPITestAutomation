@@ -1,0 +1,15 @@
+target/
+bin/
+test-output/
+allure-results/
+allure-report/
+logs/
+screenshots/
+videos/
+*.log
+*.tmp
+.idea/
+.vscode/
+node_modules/
+.DS_Store
+playwright-report/

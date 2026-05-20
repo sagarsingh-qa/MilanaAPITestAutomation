@@ -1,0 +1,126 @@
+{
+  "totalReturned": 100,
+  "interestingCount": 17,
+  "interestingSample": [
+    {
+      "attyGroupId": "76484",
+      "attyGroupDesc": "AG Test For Case Docket And Event",
+      "purgeId": false,
+      "createDate": "2025-02-04T23:34:14.463",
+      "createUser": 64922,
+      "modDate": "2025-02-04T23:54:17.29",
+      "modUser": 64922,
+      "attyGroupSysId": 76484,
+      "attorneysCount": 3,
+      "isAllowDelete": 0
+    },
+    {
+      "attyGroupId": "76492",
+      "attyGroupDesc": "Appointment test attorney",
+      "purgeId": false,
+      "createDate": "2025-02-11T09:45:41.713",
+      "createUser": 64922,
+      "modDate": null,
+      "modUser": null,
+      "attyGroupSysId": 76494,
+      "attorneysCount": 3,
+      "isAllowDelete": 0
+    },
+    {
+      "attyGroupId": "50",
+      "attyGroupDesc": "Attorney Group Test1",
+      "purgeId": false,
+      "createDate": "2020-11-02T23:52:02.47",
+      "createUser": 64922,
+      "modDate": "2021-03-16T00:17:55.95",
+      "modUser": 64922,
+      "attyGroupSysId": 66051,
+      "attorneysCount": 0,
+      "isAllowDelete": 1
+    },
+    {
+      "attyGroupId": "76499",
+      "attyGroupDesc": "Attorney Group[ Test",
+      "purgeId": false,
+      "createDate": "2025-02-26T20:57:19.57",
+      "createUser": 64922,
+      "modDate": null,
+      "modUser": null,
+      "attyGroupSysId": 76500,
+      "attorneysCount": 1,
+      "isAllowDelete": 0
+    },
+    {
+      "attyGroupId": "76538",
+      "attyGroupDesc": "Attorney Integration Test",
+      "purgeId": false,
+      "createDate": "2025-05-07T03:53:47.027",
+      "createUser": 64922,
+      "modDate": null,
+      "modUser": null,
+      "attyGroupSysId": 76542,
+      "attorneysCount": 4,
+      "isAllowDelete": 1
+    },
+    {
+      "attyGroupId": "76552",
+      "attyGroupDesc": "AttrnyGrpTest1",
+      "purgeId": false,
+      "createDate": "2025-05-28T21:30:44.827",
+      "createUser": 64922,
+      "modDate": null,
+      "modUser": null,
+      "attyGroupSysId": 76552,
+      "attorneysCount": 3,
+      "isAllowDelete": 1
+    },
+    {
+      "attyGroupId": "112",
+      "attyGroupDesc": "Atty_Test_Group",
+      "purgeId": false,
+      "createDate": "2020-12-09T02:42:01.06",
+      "createUser": 64922,
+      "modDate": "2024-04-22T16:04:02.553",
+      "modUser": 66138,
+      "attyGroupSysId": 66080,
+      "attorneysCount": 3,
+      "isAllowDelete": 0
+    },
+    {
+      "attyGroupId": "76146",
+      "attyGroupDesc": "AutomationTest",
+      "purgeId": false,
+      "createDate": "2023-01-10T01:35:59.607",
+      "createUser": 64922,
+      "modDate": "2023-11-01T00:56:14.27",
+      "modUser": 64922,
+      "attyGroupSysId": 76146,
+      "attorneysCount": 2,
+      "isAllowDelete": 0
+    },
+    {
+      "attyGroupId": "47",
+      "attyGroupDesc": "BOA  TEst",
+      "purgeId": false,
+      "createDate": "2020-04-08T03:30:33.15",
+      "createUser": 64835,
+      "modDate": "2020-11-02T18:07:02.6",
+      "modUser": 64922,
+      "attyGroupSysId": 66048,
+      "attorneysCount": 0,
+      "isAllowDelete": 0
+    },
+    {
+      "attyGroupId": "76497",
+      "attyGroupDesc": "Default Reminder Test Group",
+      "purgeId": false,
+      "createDate": "2025-02-26T01:51:43.993",
+      "createUser": 64922,
+      "modDate": null,
+      "modUser": null,
+      "attyGroupSysId": 76498,
+      "attorneysCount": 2,
+      "isAllowDelete": 1
+    }
+  ]
+}

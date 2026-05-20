@@ -1,0 +1,13 @@
+{
+  "timestamp": "2025-10-06T09:57:39.276Z",
+  "totalCases": 1,
+  "cases": [
+    {
+      "index": 1,
+      "caseExtension": 900,
+      "caseSysId": 23711196,
+      "caseId": "6102025.1",
+      "caseTitle": "API Bulk Test Case 1 - 6102025"
+    }
+  ]
+}
