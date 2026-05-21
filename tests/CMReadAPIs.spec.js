@@ -6,7 +6,7 @@ const { buildSaveCalendarAttorney } = require ('../utils/payloads/CMReadPayloadB
 const { buildGetAttorneyGroupAttorneys } = require ('../utils/payloads/CMReadPayloadBuilders');
 const { buildGetAttorneyGroupList } = require ('../utils/payloads/CMReadPayloadBuilders');
 const { logger } = require('../utils/logging');
-const { writeJsonToTemp } = require('../utils/data');
+const { writeJsonToTemp, readJsonValue } = require('../utils/data');
 
 let attySysId;
 let attorneyId;
@@ -269,3 +269,22 @@ test('Get Attorney by Email Address', async ({}, testInfo) => {
   logger.info('Get Attorney by Email response:', JSON.stringify(body));
   console.log('Get Attorney by Email:', body);
 });
+
+// Get CaseAttorneys of a case by CaseSysId
+test('Get Case Attorneys by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI; //https://cmread.api.qa.alncorp.com/api/
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');// Replace with a valid CaseSysId for testing
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseAttorneys?CaseId=${caseSysId}`;  //Case/CaseAttorneys?CaseId=23697783
+  // First Check File has caseSysId, if not exists? Trigger case creation API.
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Attorneys by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Case Attorneys by CaseSysId:', body);
+}
+);

@@ -223,6 +223,13 @@ function buildCloneCasePayload(randomSize, savedCaseSysId) {
   };
 }
 
+function buildNatureOfSuitLookUpPayload() {
+  return {
+    IsPurged: false,
+    CompanyId: 1
+  };  
+}
+
 module.exports = {
   buildSaveClientPayload,
   buildCaseInformationPayload,
@@ -230,5 +237,6 @@ module.exports = {
   buildInsertCaseAttorneysPayload,
   buildInsertCaseJudgePayload,
   buildInsertCaseStandardPartyPayload,
-  buildCloneCasePayload
+  buildCloneCasePayload,
+  buildNatureOfSuitLookUpPayload
 };

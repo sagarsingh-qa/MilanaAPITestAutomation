@@ -3,7 +3,15 @@ function buildStandardPartyTypesPayload() {
     IsPurged: false
   };
 }
-
+function buildJurisdictionsPayload() {
+  return {
+    "IsPurged": false,
+    "StringId": "",
+    "CompanyId": 1
+};
+}
+    
 module.exports = {
-  buildStandardPartyTypesPayload
+  buildStandardPartyTypesPayload,
+  buildJurisdictionsPayload
 };
