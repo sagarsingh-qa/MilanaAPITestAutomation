@@ -29,6 +29,8 @@ const standardPartySysId = readJsonValue('./temp/standardPartySysId.json', 'stan
 
 let savedCaseSysId;
 let caseUID;
+let matterSysId;
+let jurisdictionId;
 const persistedCaseFile = path.resolve(__dirname, '../temp/savedCaseSysId.json');
 
 // Helper to load persisted caseSysId if in-memory value not present (e.g. test retry scenario)
@@ -88,13 +90,24 @@ test('Save a Case using Case Information API', async ({}, testInfo) => {
   expect(status).toBe(200);
   // Validate response body
   validateSuccessResponse(body);
+  console.log(`Case Information API response body: ${JSON.stringify(body)}`);
   // Save caseSysId for use in next test
+  /*
   savedCaseSysId = body.content.caseSysId;
   caseUID = body.content.caseUID;
+  matterSysId = body.content.matterSysId ?? body.content.matterSysID ?? body.content.inMatterSysID ?? null;
+  */
+  
+  // Save caseSysId,caseUID and matterSysId for use in next test
+  const content = body?.content || {};
+  savedCaseSysId = content.caseSysId;
+  caseUID = content.caseUID;
+  matterSysId = content.matterSysId ?? content.matterSysID ?? content.inMatterSysID ?? null;
+  jurisdictionId = content.jurisdiction ?? null;
 
-  logger.info(`Persisting newly created caseSysId=${savedCaseSysId} and caseUID=${caseUID} for downstream tests/retries.`);
+  logger.info(`Persisting newly created caseSysId=${savedCaseSysId},caseUID=${caseUID}, matterSysId=${matterSysId} and jurisdictionId=${jurisdictionId} for downstream tests/retries.`);
   try {
-    fs.writeFileSync(persistedCaseFile, JSON.stringify({ caseSysId: savedCaseSysId, caseUID: caseUID }, null, 2), 'utf-8');
+    fs.writeFileSync(persistedCaseFile, JSON.stringify({ caseSysId: savedCaseSysId, caseUID: caseUID, matterSysId: matterSysId ?? null, jurisdictionId: jurisdictionId ?? null }, null, 2), 'utf-8');
   } catch (e) {
     logger.error(`Failed to persist caseSysId to ${persistedCaseFile}: ${e.message}`);
   }
@@ -205,3 +218,5 @@ test('Verify Nature of Suit LookUp API', async ({}, testInfo) => {
   // Validate response body
   validateSuccessResponse(body);
 });
+
+

@@ -288,3 +288,369 @@ test('Get Case Attorneys by CaseSysId', async ({}, testInfo) => {
   console.log('Get Case Attorneys by CaseSysId:', body);
 }
 );
+
+/****************************************** AJ ************************/
+/* 3/6/2026 - AJ */
+
+//Get CaseInformation of a case by CaseUID
+test('Get Case Information by CaseUID', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseUID = readJsonValue('./temp/savedCaseSysId.json', 'caseUID');// Replace with a valid CaseUID for testing
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseInformation?CaseUID=${caseUID}`;
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Information by CaseUID response:', JSON.stringify(body));
+  console.log('Get Case Information by CaseUID:', body);
+});
+
+
+//Get AllCases
+test('Get All Cases', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  // Set endpoint for GET request
+  const endpoint = 'Case/AllCases';
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequest(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get All Cases response:', JSON.stringify(body));
+  console.log('Get All Cases:', body);
+});
+
+
+/* 4/6/2026 - AJ */
+
+//Get Case datails by sysId
+test('Get Case Details by SysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/Case/${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case details for Case Sys ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Details by SysId response:', JSON.stringify(body));
+  console.log('Get Case Details by SysId:', body);
+});
+
+
+//Get case facts of a case by CaseUID
+test('Get Case Facts by CaseUID', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseUID = readJsonValue('./temp/savedCaseSysId.json', 'caseUID');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseFacts?CaseUID=${caseUID}`;
+  console.log(`Using endpoint: ${endpoint} to get case facts for Case UID: ${caseUID}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Facts by CaseUID response:', JSON.stringify(body));
+  console.log('Get Case Facts by CaseUID:', body);
+});
+
+
+//Get Case CustomRuleSets of a case by CaseSysId
+test('Get Case CustomRuleSets by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseCustomRuleSets?caseSysId=${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case custom rulesets for Case Sys ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case CustomRuleSets by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Case CustomRuleSets by CaseSysId:', body);
+});
+
+
+/* 5/6/2026 - AJ */
+
+//Get Case Judges of a case by caseID
+test('Get Case Judges by CaseID', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseJudges?CaseId=${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case judges for Case ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Judges by CaseID response:', JSON.stringify(body));
+  console.log('Get Case Judges by CaseID:', body);
+});
+
+
+//Get case Event Judges of a case by CaseId
+test('Get Case Event Judges by CaseID', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseEventJudge?CaseId=${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case event judges for Case ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Event Judges by CaseID response:', JSON.stringify(body));
+  console.log('Get Case Event Judges by CaseID:', body);
+});
+
+
+//Get case Activity of a case by parentSysId and entityTypeId
+test('Get Case Activity by ParentSysId and entityTypeId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI; 
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseActivity?parentSysId=${caseSysId}&entityTypeId=4`;
+  //const endpoint = `Docket/Activity?parentSysId=${caseSysId}&entityTypeId=4`;
+  console.log(`Using endpoint: ${endpoint} to get case activity for Parent Sys ID: ${caseSysId}, entityTypeId: 4`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Activity by ParentSysId response:', JSON.stringify(body));
+  console.log('Get Case Activity by ParentSysId:', body);
+}); 
+
+
+/* 8/6/2026 - AJ */
+
+//Get Realated Cases of a case by CaseSysId
+test('Get Related Cases by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/GetRelatedCases?caseSysID=${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get related cases for Case Sys ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Related Cases by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Related Cases by CaseSysId:', body);
+});
+
+
+//Get Case Standard Parties of a case by CaseId
+test('Get Case Standard Parties by CaseID', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseStandardParties?CaseId=${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case standard parties for Case ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Standard Parties by CaseID response:', JSON.stringify(body));
+  console.log('Get Case Standard Parties by CaseID:', body);
+}); 
+
+
+/* 9/6/2026 - AJ */
+
+//Get Case Custom RuleSet Triggers of a case by CaseSysId
+test('Get Case Custom RuleSet Triggers by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config 
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseCustomRuleSetTriggers?caseSysId=${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case custom ruleset triggers for Case Sys ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Custom RuleSet Triggers by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Case Custom RuleSet Triggers by CaseSysId:', body);
+});
+
+
+//Get Case user Rule Sets of a case by CaseSysId
+test('Get Case User Rule Sets by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseUserRuleSets?caseSysId=${caseSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case user rule sets for Case Sys ID: ${caseSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case User Rule Sets by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Case User Rule Sets by CaseSysId:', body);
+});
+
+
+/* 10/6/2026 - AJ */
+
+//Get Case DMSPath of case by CaseSysId
+test('Get Case DMSPath by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/DMSPath?caseSysId=${caseSysId}&fromTemp=false`; // here &fromTemp=false behaving as optional parameter, if we not pass fromTemp in query param it will consider as false by default in API side. So we can pass or not pass fromTemp param in query and it will work same way.
+  console.log(`Using endpoint: ${endpoint} to get case DMS path for Case Sys ID: ${caseSysId}`); 
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200); 
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case DMSPath by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Case DMSPath by CaseSysId:', body);
+});
+
+
+//Get case matter of a case by matterSysId
+test('Get Case Matter by MatterSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config 
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const matterSysId = readJsonValue('./temp/savedCaseSysId.json', 'matterSysId');
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/Matter/${matterSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get case matter for Matter Sys ID: ${matterSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Matter by MatterSysId response:', JSON.stringify(body));
+  console.log('Get Case Matter by MatterSysId:', body);
+}); 
+
+
+/* 11/6/2026 - AJ */
+
+//Get Exclusions of a case by entitySysId and entityTypeId
+test('Get Exclusions by EntitySysId and EntityTypeId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;  
+  const entitySysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  const entityTypeId = 3;
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/GetExclusionsByEntity?entitySysId=${entitySysId}&entityTypeId=${entityTypeId}`;
+  console.log(`Using endpoint: ${endpoint} to get exclusions for Entity Sys ID: ${entitySysId}, Entity Type ID: ${entityTypeId}`);  
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Exclusions by EntitySysId and EntityTypeId response:', JSON.stringify(body));
+  console.log('Get Exclusions by EntitySysId and EntityTypeId:', body);
+}); 
+
+/* 12/6/2026 - AJ */
+
+//Get VerifyExclusionSettingModified by parentSysId, jurisdictionId, entityTypeId and createDate
+test('Get VerifyExclusionSettingModified by ParentSysId, JurisdictionId, EntityTypeId and CreateDate', async ({}, testInfo) => {
+  // Get Read API URL from project config 
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const parentSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  const jurisdictionId = "$CA:LA";
+  const entityTypeId = 3;
+  //const createDate = new Date().toISOString();
+  const createDate = "2023-01-24T06:53:35.233"
+  // Set endpoint with query parameter for GET request
+  //const endpoint = `Case/VerifyExclusionSettingModified?parentSysId=${caseSysId}&jurisdictionId=${jurisdictionId}&entityTypeId=${entityTypeId}&createDate=${encodeURIComponent(createDate)}`;
+  const endpoint = `Case/VerifyExclusionSettingModified?parentSysId=${parentSysId}&jurisdictionId=${encodeURIComponent(jurisdictionId)}&entityTypeId=${entityTypeId}&createDate=${encodeURIComponent(createDate)}`;
+  console.log(`Using endpoint: ${endpoint} to verify exclusion setting modified for Parent Sys ID: ${parentSysId}, Jurisdiction ID: ${jurisdictionId}, Entity Type ID: ${entityTypeId}, Create Date: ${createDate}`); 
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' }); 
+  // Assert status code
+  expect(status).toBe(200); 
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get VerifyExclusionSettingModified response:', JSON.stringify(body));
+  console.log('Get VerifyExclusionSettingModified:', body);
+}); 
+
+
+//Get Case Attachments of a case by CasesysId and entityTypeId
+test('Get Case Attachments by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI; 
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  const entityType = 4;
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/CaseAttachments?caseSysId=${caseSysId}&entityType=${entityType}`;
+  console.log(`Using endpoint: ${endpoint} to get case attachments for Case Sys ID: ${caseSysId}` + `, Entity Type: ${entityType}`);  
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Case Attachments by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Case Attachments by CaseSysId:', body);
+});
+
+
+/* 22/6/2026 - AJ */
+
+// Get EmailWizard Records  by caseSysId,docketSysId, and eventSysId
+test('Get EmailWizard Records by CaseSysId, DocketSysId and EventSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+  const docketSysId = 2004342;
+  const caseSysId = 0; //readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+  const eventSysId = 0;
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Case/EmailWizardRecords?&caseSysId=${caseSysId}&docketSysId=${docketSysId}&eventSysId=${eventSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get EmailWizard records for Case Sys ID: ${caseSysId}, Docket Sys ID: ${docketSysId}, Event Sys ID: ${eventSysId}`);
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get EmailWizard Records by CaseSysId, DocketSysId and EventSysId response:', JSON.stringify(body));
+  console.log('Get EmailWizard Records by CaseSysId, DocketSysId and EventSysId:', body);
+}); 
