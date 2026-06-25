@@ -80,10 +80,10 @@ async function runGlobalSetup(config) {
     await btn_login.click();
 
     console.log('Waiting for navigation...');
-    await page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 30000 });
-    await page.waitForLoadState('networkidle', { timeout: 30000 });
+    await page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 50000 });
+    await page.waitForLoadState('networkidle', { timeout: 50000 });
     console.log('Waiting for Recent Cases link...');
-    await lnk_recentcases.waitFor({ timeout: 30000 });
+    await lnk_recentcases.waitFor({ timeout: 50000 });
 
     console.log('Getting authentication tokens...');
     const tokens = await page.evaluate(() => ({

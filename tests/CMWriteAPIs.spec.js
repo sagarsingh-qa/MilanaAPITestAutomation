@@ -12,7 +12,9 @@ const {
   buildInsertCaseJudgePayload,
   buildInsertCaseStandardPartyPayload,
   buildSaveClientPayload,
-  buildCloneCasePayload
+  buildCloneCasePayload,
+  buildNatureOfSuitLookUpPayload
+
 } = require('../utils/payloads/CMWritePayloadBuilders');
 
 const fs = require('fs');
@@ -26,6 +28,9 @@ const  judgeSysId  = readJsonValue('./temp/judgeIds.json','judgeSysId');
 const standardPartySysId = readJsonValue('./temp/standardPartySysId.json', 'standardPartySysId');
 
 let savedCaseSysId;
+let caseUID;
+let matterSysId;
+let jurisdictionId;
 const persistedCaseFile = path.resolve(__dirname, '../temp/savedCaseSysId.json');
 
 // Helper to load persisted caseSysId if in-memory value not present (e.g. test retry scenario)
@@ -85,11 +90,24 @@ test('Save a Case using Case Information API', async ({}, testInfo) => {
   expect(status).toBe(200);
   // Validate response body
   validateSuccessResponse(body);
+  console.log(`Case Information API response body: ${JSON.stringify(body)}`);
   // Save caseSysId for use in next test
+  /*
   savedCaseSysId = body.content.caseSysId;
-  logger.info(`Persisting newly created caseSysId=${savedCaseSysId} for downstream tests/retries.`);
+  caseUID = body.content.caseUID;
+  matterSysId = body.content.matterSysId ?? body.content.matterSysID ?? body.content.inMatterSysID ?? null;
+  */
+  
+  // Save caseSysId,caseUID and matterSysId for use in next test
+  const content = body?.content || {};
+  savedCaseSysId = content.caseSysId;
+  caseUID = content.caseUID;
+  matterSysId = content.matterSysId ?? content.matterSysID ?? content.inMatterSysID ?? null;
+  jurisdictionId = content.jurisdiction ?? null;
+
+  logger.info(`Persisting newly created caseSysId=${savedCaseSysId},caseUID=${caseUID}, matterSysId=${matterSysId} and jurisdictionId=${jurisdictionId} for downstream tests/retries.`);
   try {
-    fs.writeFileSync(persistedCaseFile, JSON.stringify({ caseSysId: savedCaseSysId }, null, 2), 'utf-8');
+    fs.writeFileSync(persistedCaseFile, JSON.stringify({ caseSysId: savedCaseSysId, caseUID: caseUID, matterSysId: matterSysId ?? null, jurisdictionId: jurisdictionId ?? null }, null, 2), 'utf-8');
   } catch (e) {
     logger.error(`Failed to persist caseSysId to ${persistedCaseFile}: ${e.message}`);
   }
@@ -182,3 +200,23 @@ test('Verify Clone Case API', async ({}, testInfo) => {
   // Validate response body
   validateSuccessResponse(body);
 });
+
+test('Verify Nature of Suit LookUp API', async ({}, testInfo) => {
+  // Get Write API URL from project config
+  const writeApiURL = testInfo.project.use.CMWRITEAPI;
+  // Build payload for Nature of Suit LookUp
+  const payload = buildNatureOfSuitLookUpPayload();
+  logger.info(`Looking up Nature of Suit values for Company ID=1`); 
+  // Set endpoint
+  const endpoint = 'LookupAPI/NatureOfSuitLookUp';
+  // Send request using reusable API Case
+  const { status, body } = await sendRequest(writeApiURL, endpoint, payload, { 'Content-Type': 'application/json' }); 
+
+  logger.info(`Nature of Suit LookUp response status=${status}, is_success=${body && body.is_success}, message=${body && body.message}`);
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+});
+
+
