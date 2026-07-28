@@ -654,3 +654,55 @@ test('Get EmailWizard Records by CaseSysId, DocketSysId and EventSysId', async (
   logger.info('Get EmailWizard Records by CaseSysId, DocketSysId and EventSysId response:', JSON.stringify(body));
   console.log('Get EmailWizard Records by CaseSysId, DocketSysId and EventSysId:', body);
 }); 
+
+/*******************July ********************/
+
+//Get Docket Information of a case by docketSysId
+test('Get Docket Information by DocketSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI;
+
+  // Read docketSysId from saved JSON file
+  const docketSysId = readJsonValue('./temp/savedDocketSysId.json', 'docketSysId');
+
+  // Set endpoint with query parameter for GET request
+  const endpoint = `Docket/DocketInformation?dctSysId=${docketSysId}`;
+  console.log(`Using endpoint: ${endpoint} to get docket information for Docket Sys ID: ${docketSysId}`);
+
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Docket Information by DocketSysId response:', JSON.stringify(body));
+  console.log('Get Docket Information by DocketSysId:', body);
+});
+
+
+//Get Docket List of a case by caseSysId
+test('Get Docket List by CaseSysId', async ({}, testInfo) => {
+  // Get Read API URL from project config
+  const readApiURL = testInfo.project.use.CMREADAPI; 
+  
+  //Get caseSysId from saved JSON file
+  const caseSysId = readJsonValue('./temp/savedCaseSysId.json', 'caseSysId');
+
+  // Set endpoint with query parameter for GET request
+  //const endpoint = `Docket/DocketsList?caseSysId=${caseSysId}`; this also works fine 
+
+  const currentDate = new Date().toISOString().split('T')[0]; // Dynamically generate YYYY-MM-DD format
+  const endpoint = `Docket/DocketsList?caseSysId=${caseSysId}&currentDate=${currentDate}`; 
+  console.log(`Using endpoint: ${endpoint} to get docket list for Case Sys ID: ${caseSysId}`);
+
+  // Send GET request using reusable API client
+  const { status, body } = await sendGetRequestWithParam(readApiURL, endpoint, { 'Content-Type': 'application/json' });
+
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info('Get Docket List by CaseSysId response:', JSON.stringify(body));
+  console.log('Get Docket List by CaseSysId:', body);
+});
