@@ -13,7 +13,11 @@ const {
   buildInsertCaseStandardPartyPayload,
   buildSaveClientPayload,
   buildCloneCasePayload,
-  buildNatureOfSuitLookUpPayload
+  buildNatureOfSuitLookUpPayload,
+  buildSaveDocketInformationPayload,
+  buildSendEmailPayload,
+  buildSaveDocketEventsPayload,
+  buildSaveEventPayload
 
 } = require('../utils/payloads/CMWritePayloadBuilders');
 
@@ -51,6 +55,59 @@ function ensureCaseSysIdLoaded() {
       }
     } catch (e) {
       logger.error(`Failed loading persisted caseSysId: ${e.message}`);
+    }
+  }
+}
+
+//Read values from temp JSON files using utility
+let savedDocketSysId;
+const persistedDocketFile = path.resolve(__dirname, '../temp/savedDocketSysId.json');
+
+// Helper to load persisted docketSysId if in-memory value not present (e.g. test retry scenario)
+function ensureDocketSysIdLoaded() {
+  if (!savedDocketSysId) {
+    try {
+      if (fs.existsSync(persistedDocketFile)) {
+        const raw = fs.readFileSync(persistedDocketFile, 'utf-8');
+        const parsed = JSON.parse(raw);
+        if (parsed.docketSysId) {
+          savedDocketSysId = parsed.docketSysId;
+          logger.info(`Loaded persisted docketSysId=${savedDocketSysId} from ${persistedDocketFile}`);
+        } else {
+          logger.warn(`Persisted docket file found but docketSysId missing: ${persistedDocketFile}`);
+        }
+      } else {
+        logger.warn(`Persisted docket file does not exist (expected after first docket creation): ${persistedDocketFile}`);
+      }
+    } catch (e) {
+      logger.error(`Failed loading persisted docketSysId: ${e.message}`);
+    }
+  }
+}
+
+
+// Read values from temp JSON files using utility
+let savedEventSysId;
+const persistedEventFile = path.resolve(__dirname, '../temp/savedEventSysId.json');
+
+// Helper to load persisted eventSysId if in-memory value not present (e.g. test retry scenario)
+function ensureEventSysIdLoaded() {
+  if (!savedEventSysId) {
+    try {
+      if (fs.existsSync(persistedEventFile)) {
+        const raw = fs.readFileSync(persistedEventFile, 'utf-8');
+        const parsed = JSON.parse(raw);
+        if (parsed.eventSysId) {
+          savedEventSysId = parsed.eventSysId;
+          logger.info(`Loaded persisted eventSysId=${savedEventSysId} from ${persistedEventFile}`);
+        } else {
+          logger.warn(`Persisted event file found but eventSysId missing: ${persistedEventFile}`);
+        }
+      } else {
+        logger.warn(`Persisted event file does not exist (expected after first event creation): ${persistedEventFile}`);
+      }
+    } catch (e) {
+      logger.error(`Failed loading persisted eventSysId: ${e.message}`);
     }
   }
 }
@@ -201,6 +258,7 @@ test('Verify Clone Case API', async ({}, testInfo) => {
   validateSuccessResponse(body);
 });
 
+
 test('Verify Nature of Suit LookUp API', async ({}, testInfo) => {
   // Get Write API URL from project config
   const writeApiURL = testInfo.project.use.CMWRITEAPI;
@@ -218,5 +276,160 @@ test('Verify Nature of Suit LookUp API', async ({}, testInfo) => {
   // Validate response body
   validateSuccessResponse(body);
 });
+
+
+/************************* July ************************/
+test('Save Docket Information using SaveDocketInformation API', async ({}, testInfo) => {
+  // Get Write API URL from project config
+  const writeApiURL = testInfo.project.use.CMWRITEAPI;
+
+  // Ensure case id is available from prior creation or persisted temp file
+  ensureCaseSysIdLoaded();
+  logger.info(`Saving docket information for Case Sys ID: ${savedCaseSysId}`);
+
+  // Build payload for Save Docket Information
+  const payload = buildSaveDocketInformationPayload(savedCaseSysId);
+
+  // Set endpoint
+  const endpoint = 'Docket/SaveDocketInformation';
+
+  // Send request using reusable API client
+  const { status, body } = await sendRequest(writeApiURL, endpoint, payload, { 'Content-Type': 'application/json' });
+  logger.info(`Save Docket Information response status=${status}, is_success=${body && body.is_success}, message=${body && body.message}`);
+
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info(`Docket information saved successfully. Response: ${JSON.stringify(body)}`);
+
+  // Save docketSysId for use in next test
+  const content = body?.content || {};
+  savedDocketSysId = content?.docketSysId;
+  logger.info(`Persisting newly created docketSysId=${savedDocketSysId} for downstream tests/retries.`); 
+  try {
+    fs.writeFileSync(persistedDocketFile, JSON.stringify({ docketSysId: savedDocketSysId }, null, 2), 'utf-8');
+  } catch (e) {
+    logger.error(`Failed to persist docketSysId to ${persistedDocketFile}: ${e.message}`);
+  } 
+});
+
+////////////******************///////////////////
+
+test('Send Email using SendEmail API', async ({}, testInfo) => {
+  // Get Write API URL from project config
+  const writeApiURL = testInfo.project.use.CMWRITEAPI;
+  const orgGuid = 'CE2D7FB9-16BF-43DE-9F19-C94C62267E14'; // Replace with actual orgGuid if needed
+
+  // Build payload for Send Email
+  const payload = buildSendEmailPayload();
+  logger.info(`Sending docket advisory email to: ${payload.ToMail}`);
+
+  // Set endpoint
+  //const endpoint = `EmailEventGrid/SendEmail?orgGuid=${orgGuid}`;
+  const endpoint = `Event/SaveEmailWizard`;
+
+  // Send request using reusable API client
+  const { status, body } = await sendRequest(writeApiURL, endpoint, payload, { 'Content-Type': 'application/json' });
+  logger.info(`Send Email response status=${status}, is_success=${body && body.is_success}, message=${body && body.message}`);
+
+  // Assert status code
+  expect(status).toBe(200);
+  // Assert explicit success contract
+  expect(body?.is_success).toBeTruthy();
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info(`Email sent successfully. Response: ${JSON.stringify(body)}`);
+});
+
+/////////////*************************///////////////////
+// Save Docket Events using SaveDocketEvents API
+test('Save Docket Events using SaveDocketEvents API', async ({}, testInfo) => {
+  // Get Write API URL from project config
+  const writeApiURL = testInfo.project.use.CMWRITEAPI;
+
+  // Ensure docket id is available from prior creation or persisted temp file
+  ensureDocketSysIdLoaded();
+  logger.info(`Saving docket events for Docket Sys ID: ${savedDocketSysId}`);
+
+  // Build payload for Save Docket Events
+  const payload = buildSaveDocketEventsPayload(savedDocketSysId);
+  logger.info(`Saving docket events with DocketSysID=${payload.DocketSysID}, StartDate=${payload.Events[0].StartDateObj}, EndDate=${payload.Events[0].EndDateObj}, Caption=${payload.Events[0].Caption}`);
+
+  // Set endpoint
+  const endpoint = 'Docket/SaveDocketEvents';
+
+  // Send request using reusable API client
+  const { status, body } = await sendRequest(writeApiURL, endpoint, payload, { 'Content-Type': 'application/json' });
+  logger.info(`Save Docket Events response status=${status}, is_success=${body && body.is_success}, message=${body && body.message}`);
+
+  // Assert status code
+  expect(status).toBe(200);
+  // Validate response body
+  validateSuccessResponse(body);
+  logger.info(`Docket events saved successfully. Response: ${JSON.stringify(body)}`);
+
+  //save eventSysId for use in next test
+  const content = body?.content || {};
+  const eventSysId =
+    content?.events?.[0]?.eventSysId === 0
+      ? content?.newEventSysId
+      : content?.events?.[0]?.eventSysId;
+
+  // Persist eventSysId to temp file for downstream tests/retries
+  savedEventSysId = eventSysId;
+  logger.info(`Persisting newly created eventSysId=${savedEventSysId} for downstream tests/retries.`);
+  try {
+    fs.writeFileSync(persistedEventFile, JSON.stringify({ eventSysId: savedEventSysId }, null, 2), 'utf-8');
+  } catch (e) {
+    logger.error(`Failed to persist eventSysId to ${persistedEventFile}: ${e.message}`);
+  }
+});
+
+////////////////////******************//////////////////////
+test('Save Events using SaveEvents API', async ({}, testInfo) => {
+  // Get Write API URL from project config
+  const writeApiURL = testInfo.project.use.CMWRITEAPI;
+
+  // Ensure docket id is available from prior creation or persisted temp file
+  ensureDocketSysIdLoaded();
+  logger.info(`Saving events for Docket Sys ID: ${savedDocketSysId}`);
+
+  // Build payload for Save Events
+  const payload = buildSaveEventPayload(savedDocketSysId);
+  logger.info(`Saving events with DocketSysID=${payload.DocketSysID}, PrimaryEventDate=${payload.Events[0].StartDateObj}, EventCount=${payload.Events.length}`);
+
+  // Set endpoint
+  const endpoint = 'Docket/SaveEvents';
+
+  // Send request using reusable API client
+  const { status, body } = await sendRequest(writeApiURL, endpoint, payload, { 'Content-Type': 'application/json' });
+  logger.info(`Save Events response status=${status}, is_success=${body && body.is_success}, message=${body && body.message}`);
+
+  // Assert status code
+  expect(status).toBe(200);
+  //
+  validateSuccessResponse(body);
+  logger.info(`Save Events completed successfully. Response: ${JSON.stringify(body)}`);
+
+  // Save eventSysId for use in next test
+  const content = body?.content || {};
+  const eventSysId =
+  content?.events?.[0]?.eventSysId === 0
+    ? content?.newEventSysId
+    : content?.events?.[0]?.eventSysId;
+
+  // Persist eventSysId to temp file for downstream tests/retries
+  savedEventSysId = eventSysId;
+  logger.info(`Persisting newly created eventSysId=${savedEventSysId} for downstream tests/retries.`);  
+  try {
+    fs.writeFileSync(persistedEventFile, JSON.stringify({ eventSysId: savedEventSysId }, null, 2), 'utf-8');
+  } catch (e) {
+    logger.error(`Failed to persist eventSysId to ${persistedEventFile}: ${e.message}`);
+  } 
+  
+  logger.info(`Save Events completed successfully. eventSysId=${eventSysId}`);
+});
+
 
 
